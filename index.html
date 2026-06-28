@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Titli 🦋</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:
+linear-gradient(
+135deg,
+#0b0818,
+#16102f,
+#271a52,
+#463182,
+#735bc4
+);
+background-size:400% 400%;
+animation:skyMove 20s ease infinite;
+color:white;
+}
+
+@keyframes skyMove{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+.stars{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle 4s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+
+0%,100%{
+opacity:.2;
+transform:scale(.8);
+}
+
+50%{
+opacity:1;
+transform:scale(1.5);
+}
+
+}
+
+.butterfly{
+position:absolute;
+font-size:22px;
+opacity:.22;
+pointer-events:none;
+animation:floatButterfly linear infinite;
+}
+
+@keyframes floatButterfly{
+
+0%{
+transform:translateY(120vh) rotate(0deg);
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+}
+
+}
+
+.section{
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+width:100%;
+
+display:flex;
+justify-content:center;
+
+padding:20px;
+
+opacity:0;
+pointer-events:none;
+
+transform:
+translate(-50%,-50%)
+translateY(50px);
+
+transition:
+opacity 1.8s ease,
+transform 1.8s ease;
+
+}
+
+.section.show{
+
+opacity:1;
+pointer-events:auto;
+
+transform:
+translate(-50%,-50%)
+translateY(0);
+
+}
+
+.card{
+
+width:min(850px,92vw);
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+border:
+1px solid rgba(255,255,255,.12);
+
+border-radius:30px;
+
+padding:40px;
+
+text-align:center;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.35);
+
+max-height:85vh;
+overflow-y:auto;
+
+}
+
+.card h1{
+
+font-size:2.7rem;
+margin-bottom:15px;
+
+}
+
+.card h2{
+
+margin-bottom:20px;
+
+}
+
+.card p{
+
+line-height:1.9;
+font-size:1.05rem;
+
+}
+
+.btn{
+
+margin-top:25px;
+
+padding:14px 30px;
+
+border:none;
+border-radius:15px;
+
+cursor:pointer;
+
+font-size:1rem;
+font-weight:600;
+
+background:#ff6fb5;
+color:white;
+
+box-shadow:
+0 0 25px rgba(255,111,181,.45);
+
+transition:.35s;
+
+}
+
+.btn:hover{
+
+transform:
+translateY(-5px)
+scale(1.05);
+
+}
+
+.popup{
+
+display:none;
+
+position:fixed;
+inset:0;
+
+background:
+rgba(0,0,0,.55);
+
+justify-content:center;
+align-items:center;
+
+z-index:9999;
+
+}
+
+.popup.show{
+display:flex;
+}
+
+.popup-box{
+
+width:min(550px,90vw);
+
+background:
+rgba(32,24,60,.95);
+
+padding:30px;
+
+border-radius:25px;
+
+text-align:center;
+
+}
+
+#letter{
+
+line-height:2;
+font-size:1.05rem;
+
+min-height:220px;
+
+max-height:350px;
+
+overflow-y:auto;
+
+padding-right:10px;
+
+}
+
+.signature{
+
+margin-top:25px;
+font-size:1.15rem;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div id="popup" class="popup">
+
+<div class="popup-box">
+
+<h2>⚖️ COURT RESPONSE ⚖️</h2>
+
+<p id="popupText">
+
+Reviewing evidence...
+
+</p>
+
+<button
+class="btn"
+onclick="closePopup()">
+
+Fine 😤
+
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 1 -->
+
+<div
+class="section show"
+id="s1">
+
+<div class="card">
+
+<h1>For Titli 🦋</h1>
+
+<p>
+
+A tiny surprise for youuuu 💜
+
+</p>
+
+<button
+class="btn"
+onclick="go(1)">
+
+Open It ✨
+
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div
+class="section"
+id="s2">
+
+<div class="card">
+
+<h2>
+When all of this started ✨
+</h2>
+
+<p>
+
+Mujhe bilkul idea nahi tha ki ek random conversation
+
+itni important friendship ban jayegi..
+
+<br><br>
+
+Aur honestly...
+
+<br><br>
+
+ab sochke bohot accha lagta hai. 🦋
+
+</p>
+
+<button
+class="btn"
+onclick="go(2)">
+
+Continue →
+
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div
+class="section"
+id="s3">
+
+<div class="card">
+
+<h2>
+⚖️ OFFICIAL FRIENDSHIP COURT NOTICE ⚖️
+</h2>
+
+<p>
+
+Attention, Miss Titli 🦋
+
+<br><br>
+
+The Friendship Court has received several complaints regarding your behaviour.
+
+<br><br>
+
+After careful investigation, the court has found strong evidence of:
+
+<br><br>
+
+💜 Being unnecessarily sweet
+
+<br><br>
+
+✨ Making one badmosh smile everyday
+
+<br><br>
+
+🦋 Bas ek "awwwww" bolke mujhe hamesha khush kardena
+
+<br><br>
+
+😭 Hamesha mujhe sahi advice dena
+<br><br>
+
+You are hereby summoned before the Friendship Court.
+
+<br><br>
+
+Please proceed calmly.
+
+The judge is already waiting. 😁😌⚖️
+
+</p>
+
+<button
+class="btn"
+onclick="go(3)">
+
+Enter Court ⚖️
+
+</button>
+
+</div>
+
+</div>
+<!-- PAGE 4 -->
+
+<div
+class="section"
+id="s4">
+
+<div class="card">
+
+<h2>
+The State vs Titli 🦋
+</h2>
+
+<p>
+
+⚖️ Charge #1:
+Being too pretty
+
+<br><br>
+
+🦋 Charge #2:
+Saying "awwwww" way too often
+
+<br><br>
+
+💜 Charge #3:
+Making one idiot smile
+at random times
+
+<br><br>
+
+✨ Charge #4:
+Being impossible to ignore
+
+<br><br>
+
+😉 Charge #5:
+Being impossible to be angry at
+
+</p>
+
+<button
+
+class="btn"
+
+id="innocentBtn"
+
+onclick="innocent()">
+
+I am innocent 😇
+
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="section" id="s5">
+
+<div class="card">
+
+<h2>Ek Serious Sawal 😌</h2>
+
+<p>
+
+Main tera favourite paglu hu na?😁😉😊
+
+</p>
+
+<div
+id="choiceArea"
+style="
+position:relative;
+height:300px;
+margin-top:20px;
+">
+
+<button
+class="btn"
+onclick="go(5)"
+style="
+position:absolute;
+left:25%;
+top:90px;
+">
+
+Yes 😌
+
+</button>
+
+<button
+class="btn"
+id="noBtn"
+style="
+position:absolute;
+left:60%;
+top:90px;
+">
+
+No 😤
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PAGE 6 -->
+
+<div class="section" id="s6">
+
+<div class="card">
+
+<h2>Before This Ends... 🦋</h2>
+
+<div id="letter"></div>
+
+<button
+class="btn"
+id="finalBtn"
+onclick="go(6)"
+style="display:none;">
+
+Final Page ❤️
+
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 7 -->
+
+<div class="section" id="s7">
+
+<div class="card">
+
+<h1>Happy 2.5 Years, Titli ❤️</h1>
+
+<p>
+
+Thank you for all the "awwwwwwwwwwwws"😭.
+
+<br><br>
+
+Thank you for all the laughs.
+
+<br><br>
+
+Thank you for always trusting me.
+
+<br><br>
+
+Thank you for staying beside me.
+
+<br><br>
+
+Thank you for everything❤💖
+
+<br><br>
+
+And thank you for being one of my favourite people. 💜
+
+<br><br>
+
+2.5 years later...
+
+<br><br>
+
+Aaj bhi humaari dosti utni hi gehri hai.
+
+<br><br>
+
+And remember this thing...
+
+<br><br>
+
+You will always be one of my favourite humans. 🦋❤️
+
+</p>
+
+<div class="signature">
+
+— Your Favourite Badmosh Baccha❤️
+
+<br>
+
+Jugnu
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+/* STARS */
+
+const starsContainer =
+document.getElementById("stars");
+
+for(let i=0;i<120;i++){
+
+const star =
+document.createElement("div");
+
+star.className = "star";
+
+const size =
+Math.random()*3+1;
+
+star.style.width =
+size+"px";
+
+star.style.height =
+size+"px";
+
+star.style.left =
+Math.random()*100+"vw";
+
+star.style.top =
+Math.random()*100+"vh";
+
+star.style.animationDelay =
+Math.random()*4+"s";
+
+starsContainer.appendChild(star);
+
+}
+
+/* BUTTERFLIES */
+
+const icons =
+["🦋","💜","✨","🦋"];
+
+for(let i=0;i<12;i++){
+
+const b =
+document.createElement("div");
+
+b.className =
+"butterfly";
+
+b.innerHTML =
+icons[
+Math.floor(
+Math.random()*icons.length
+)
+];
+
+b.style.left =
+Math.random()*100+"vw";
+
+b.style.animationDuration =
+(15+Math.random()*15)+"s";
+
+b.style.animationDelay =
+Math.random()*8+"s";
+
+document.body.appendChild(b);
+
+}
+
+/* PAGE SWITCH */
+
+function go(page){
+
+document
+.getElementById("s"+page)
+.classList.remove("show");
+
+document
+.getElementById("s"+(page+1))
+.classList.add("show");
+
+if(page===5){
+
+startLetter();
+
+}
+
+}
+
+/* COURT BUTTON */
+
+let stage = 0;
+
+function innocent(){
+
+const btn =
+document.getElementById(
+"innocentBtn"
+);
+
+stage++;
+
+if(stage===1){
+
+btn.textContent =
+"Are you sure? 🤨";
+
+}
+
+else if(stage===2){
+
+btn.textContent =
+"Like REALLY sure? 😭";
+
+}
+
+else if(stage===3){
+
+btn.textContent =
+"Last chance madam ji ⚖️";
+
+}
+
+else{
+
+document
+.getElementById("popup")
+.classList.add("show");
+
+document
+.getElementById("popupText")
+.innerHTML =
+
+`
+✓ Being too pretty
+
+<br><br>
+
+✓ Saying "awwwww" way too often
+
+<br><br>
+
+✓ Making one idiot smile
+
+<br><br>
+
+✓ Being impossible to ignore
+
+<br><br>
+
+✓ Being impossible to be mad at
+
+<br><br>
+
+Court ne saare proofs dekh liye.
+
+<br><br>
+
+Request Rejected 😌
+`;
+
+}
+
+}
+
+function closePopup(){
+
+document
+.getElementById("popup")
+.classList.remove("show");
+
+/* Court page is now s4 */
+
+go(4);
+
+}
+
+/* RUNNING NO BUTTON */
+
+const noBtn =
+document.getElementById("noBtn");
+
+const choiceArea =
+document.getElementById("choiceArea");
+
+function moveNoButton(){
+
+const areaWidth =
+choiceArea.clientWidth;
+
+const areaHeight =
+choiceArea.clientHeight;
+
+const btnWidth =
+noBtn.offsetWidth;
+
+const btnHeight =
+noBtn.offsetHeight;
+
+const maxX =
+areaWidth - btnWidth - 10;
+
+const maxY =
+areaHeight - btnHeight - 10;
+
+const x =
+Math.random() * maxX;
+
+const y =
+Math.random() * maxY;
+
+noBtn.style.left =
+x + "px";
+
+noBtn.style.top =
+y + "px";
+
+}
+
+noBtn.addEventListener(
+"mouseenter",
+moveNoButton
+);
+
+noBtn.addEventListener(
+"touchstart",
+moveNoButton
+);
+
+/* LETTER */
+
+function startLetter(){
+
+const letter =
+document.getElementById("letter");
+
+letter.innerHTML = "";
+
+const lines = [
+
+"Dear Titli,",
+
+"Aaj 2.5 years ho gaye.",
+
+"Aur honestly...",
+
+"Mujhe nahi lagta tha ki hum itna time saath bakwaas karte hue nikal denge. 😌",
+
+"Par somehow...",
+
+"Hum yahan hai. 🦋",
+
+"Thank you for all the random conversations.",
+
+"Thank you for all the unexpected moments.",
+
+"Thank you for taang khichai. 😂",
+
+"Thank you for being someone jisse baat karke mood automatically better ho jata hai.",
+
+"Aur haan...",
+
+"Court ne decide kiya hai ki aap saare charges ki guilty hain. ⚖️😤",
+
+"But punishment nahi milegi.",
+
+"Reason:",
+
+"Madam ji thodi zyada hi achhi nikli. 🦋❤️"
+
+];
+
+let index = 0;
+
+const interval = setInterval(()=>{
+
+if(index < lines.length){
+
+letter.innerHTML +=
+lines[index] +
+"<br><br>";
+
+letter.scrollTop =
+letter.scrollHeight;
+
+index++;
+
+}
+
+else{
+
+clearInterval(interval);
+
+document
+.getElementById("finalBtn")
+.style.display =
+"inline-block";
+
+}
+
+},1400);
+
+}
+
+</script>
+
+</body>
+</html>
